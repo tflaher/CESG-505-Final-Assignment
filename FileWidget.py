@@ -68,3 +68,5 @@ class FileWidget(QFrame):
                     dpi=300
                 )
 
+
+

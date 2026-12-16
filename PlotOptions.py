@@ -39,3 +39,5 @@ class PlotOptions(QFrame):
         lyt.addWidget(self.LS_combobox)
 
         self.setLayout(lyt)
+
+

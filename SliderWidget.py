@@ -15,3 +15,5 @@ class Slider(QFrame):
         lyt.addWidget(self.slider)
         self.setLayout(lyt)
 
+
+

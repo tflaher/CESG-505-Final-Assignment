@@ -27,6 +27,8 @@ class Plot(QFrame):
         self._static_ax.set_axis_off()
 
 
+
+
     def _update_ydata(self):
         # Shift the sinusoid as a function of time.
         self.ydata = np.sin(self.xdata + time.time())
