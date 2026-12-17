@@ -1,12 +1,17 @@
+
 import os
 from PyQt6.QtWidgets import QFrame, QPushButton, QFileDialog, QLabel, QGridLayout
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, pyqtSignal
 
 class FileWidget(QFrame):
+
+    file_selected = pyqtSignal(str)
+
     def __init__(self, plot_widget, parent=None):
         super().__init__(parent)
 
         self.plot_widget = plot_widget
+        self.file_name = None
 
         self.initUI()
 
@@ -19,8 +24,8 @@ class FileWidget(QFrame):
         self.file_button.clicked.connect(self.openFile)
 
         self.export_button = QPushButton("Export Graphic")
+        self.export_button.setEnabled(False)
         self.export_button.clicked.connect(self.export)
-
 
         lyt.addWidget(self.file_button, 0, 0, 1, 1)
         lyt.addWidget(self.file_label, 0, 1, 1, 3)
@@ -37,7 +42,14 @@ class FileWidget(QFrame):
         )
 
         if file_path1:
-            self.file_label.setText(os.path.basename(file_path1))
+            self.file_name = os.path.basename(file_path1)
+            self.file_label.setText(self.file_name)
+            self.export_button.setEnabled(True)
+            self.file_selected.emit(file_path1)
+        else:
+            self.file_name = None
+            self.file_label.setText("No File Selected")
+            self.export_button.setEnabled(False)
 
     def export(self):
         file_path2, selected_filter = QFileDialog.getSaveFileName(
@@ -48,7 +60,6 @@ class FileWidget(QFrame):
         )
 
         if file_path2:
-
             if selected_filter == "PDF Files (*.pdf)":
                 if not file_path2.lower().endswith(".pdf"):
                     file_path2 += ".pdf"
@@ -67,6 +78,3 @@ class FileWidget(QFrame):
                     format="png",
                     dpi=300
                 )
-
-
-

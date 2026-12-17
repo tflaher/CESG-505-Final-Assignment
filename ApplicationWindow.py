@@ -1,4 +1,5 @@
 from PyQt6.QtWidgets import QWidget, QMainWindow, QVBoxLayout
+from numba.core.types import none
 
 from PlotOptions import *
 from PlottingWidget import *
@@ -10,6 +11,15 @@ class ApplicationWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
+        self.file_path= None
+        self.amplification = 0
+        self.show_undeformed = False
+        self.show_deformed = False
+        self.show_nodes = False
+        self.show_members = False
+
+
+
         self.initUI()
         self.show()
 
@@ -19,9 +29,16 @@ class ApplicationWindow(QMainWindow):
         lyt = QVBoxLayout(central_widget)
 
         self.plotoptions = PlotOptions(self)
-        self.plot = Plot(self)
         self.slider = Slider(self)
-        self.file_widget = FileWidget(self.plot)
+        self.plot = Plot(self)
+        self.file_widget = FileWidget(self.plot, self)
+
+        self.file_widget.file_selected.connect(self.update_file)
+        self.file_widget.file_selected.connect(self.slider.enable_slider)
+        self.file_widget.file_selected.connect(self.plotoptions.enable_boxes)
+        self.file_widget.file_selected.connect(self.plotoptions.update_dropdown)
+        self.slider.slider.sliderMoved.connect(self.plot.update_plot)
+
 
 
         lyt.addWidget(self.plotoptions)
@@ -31,3 +48,30 @@ class ApplicationWindow(QMainWindow):
 
 
         self.setCentralWidget(central_widget)
+
+    def update_file(self, file_path):
+        self.file_path = file_path
+
+        self.show_undeformed = self.plotoptions.UDS_checkbox.isChecked()
+        self.show_deformed = self.plotoptions.DS_checkbox.isChecked()
+        self.show_nodes = self.plotoptions.NL_checkbox.isChecked()
+        self.show_members = self.plotoptions.ML_checkbox.isChecked()
+
+        self.plot.update_plot()
+
+    def update_undeformed(self, checked):
+        self.show_undeformed = checked
+        self.plot.update_plot()
+
+    def update_deformed(self, checked):
+        self.show_deformed = checked
+        self.plot.update_plot()
+
+    def update_nodes(self, checked):
+        self.show_nodes = checked
+        self.plot.update_plot()
+
+    def update_members(self, checked):
+        self.show_members = checked
+        self.plot.update_plot()
+
