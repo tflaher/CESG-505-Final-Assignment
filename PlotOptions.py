@@ -42,16 +42,17 @@ class PlotOptions(QFrame):
         self.LS_combobox.setPlaceholderText("Time Step")
         self.LS_combobox.setCurrentIndex(-1)
 
+
         lyt = QHBoxLayout()
 
-        lyt.addWidget(self.UDS_checkbox)
         lyt.addWidget(self.UDS_label)
-        lyt.addWidget(self.DS_checkbox)
+        lyt.addWidget(self.UDS_checkbox)
         lyt.addWidget(self.DS_label)
-        lyt.addWidget(self.NL_checkbox)
+        lyt.addWidget(self.DS_checkbox)
         lyt.addWidget(self.NL_label)
-        lyt.addWidget(self.ML_checkbox)
+        lyt.addWidget(self.NL_checkbox)
         lyt.addWidget(self.ML_label)
+        lyt.addWidget(self.ML_checkbox)
         lyt.addWidget(self.LS_combobox)
 
         self.setLayout(lyt)
@@ -83,3 +84,5 @@ class PlotOptions(QFrame):
         self.data_df = pd.read_excel(self.app_window.file_path, sheet_name="Displacements")
         self.time = self.data_df["time"].unique()
         self.LS_combobox.addItems([('t = '+ str(t) + ' s') for t in self.time])
+        self.LS_combobox.setCurrentIndex(0)
+

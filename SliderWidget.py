@@ -13,8 +13,8 @@ class Slider(QFrame):
     def initUI(self):
         self.slider = QSlider(Qt.Orientation.Horizontal)
         self.slider.setEnabled(False)
-        self.slider.setMinimum(0)
-        self.slider.setMaximum(100)
+        self.slider.setMinimum(10)
+        self.slider.setMaximum(250)
 
         self.amplification = self.slider.value()
         self.slider.sliderMoved.connect(self.update)
@@ -29,6 +29,6 @@ class Slider(QFrame):
         self.slider.setEnabled(bool(file_path))
 
     def update(self, value):
-        self.app_window.amplification = value
+        self.amplification = self.slider.value()
 
 

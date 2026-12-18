@@ -17,6 +17,7 @@ class ApplicationWindow(QMainWindow):
         self.show_deformed = False
         self.show_nodes = False
         self.show_members = False
+        self.time_index = 0
 
 
 
@@ -37,7 +38,9 @@ class ApplicationWindow(QMainWindow):
         self.file_widget.file_selected.connect(self.slider.enable_slider)
         self.file_widget.file_selected.connect(self.plotoptions.enable_boxes)
         self.file_widget.file_selected.connect(self.plotoptions.update_dropdown)
-        self.slider.slider.sliderMoved.connect(self.plot.update_plot)
+        self.slider.slider.valueChanged.connect(self.update_amp)
+        self.slider.slider.valueChanged.connect(self.plot.update_plot)
+        self.plotoptions.LS_combobox.currentIndexChanged.connect(self.update_index)
 
 
 
@@ -56,8 +59,9 @@ class ApplicationWindow(QMainWindow):
         self.show_deformed = self.plotoptions.DS_checkbox.isChecked()
         self.show_nodes = self.plotoptions.NL_checkbox.isChecked()
         self.show_members = self.plotoptions.ML_checkbox.isChecked()
+        self.time_index = self.plotoptions.LS_combobox.currentIndex()
 
-        self.plot.update_plot()
+        self.plot.load_data(self.file_path)
 
     def update_undeformed(self, checked):
         self.show_undeformed = checked
@@ -74,4 +78,11 @@ class ApplicationWindow(QMainWindow):
     def update_members(self, checked):
         self.show_members = checked
         self.plot.update_plot()
+
+    def update_index(self):
+        self.time_index = self.plotoptions.LS_combobox.currentIndex()
+        self.plot.update_plot()
+
+    def update_amp(self):
+        self.amplification = self.slider.amplification
 
