@@ -1,5 +1,4 @@
-from PyQt6.QtWidgets import QWidget, QMainWindow, QVBoxLayout
-from numba.core.types import none
+from PyQt6.QtWidgets import QWidget, QMainWindow, QMessageBox
 
 from PlotOptions import *
 from PlottingWidget import *
@@ -33,6 +32,12 @@ class ApplicationWindow(QMainWindow):
         self.slider = Slider(self)
         self.plot = Plot(self)
         self.file_widget = FileWidget(self.plot, self)
+
+        menubar = self.menuBar()
+        helpmenu = menubar.addMenu("Help")
+
+        about_action = helpmenu.addAction("About")
+        about_action.triggered.connect(self.show_about)
 
         self.file_widget.file_selected.connect(self.update_file)
         self.file_widget.file_selected.connect(self.slider.enable_slider)
@@ -85,4 +90,19 @@ class ApplicationWindow(QMainWindow):
 
     def update_amp(self):
         self.amplification = self.slider.amplification
+
+    def show_about(self):
+        QMessageBox.information(
+            self,
+            "About",
+            '''Welcome to The Deformed Shape Plotter.\n\n
+            Use the "Select File" Button to import an Excel File. 
+            Once, the file loads, an undeformed structure will appear. 
+            You can manipulate the graphic using the various check boxes, 
+            and the dropdown allows you to change the instantaneous 
+            deformation at a given time. The slider below the graphic scales
+            the deformed shape.\n\n
+            When the graphic is how you like it, press the "Export Graphic" 
+            button at the bottom.'''
+        )
 
